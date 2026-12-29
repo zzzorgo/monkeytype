@@ -8,8 +8,6 @@ services:
 
     image: monkeytype-frontend-local:latest
 
-    ports:
-      - "8089:80"
     healthcheck:
       test: ["CMD", "wget", "-qO", "/dev/null", "http://127.0.0.1/"]
       interval: 30s
@@ -32,7 +30,7 @@ services:
       - MONKEYTYPE_BACKENDURL=/api
     networks:
       - default
-      - proxy
+      - monkeytype-ingress
 
   monkeytype-backend:
     container_name: monkeytype-backend
@@ -42,9 +40,6 @@ services:
       dockerfile: docker/backend/Dockerfile
 
     image: monkeytype-backend-local:latest
-
-    ports:
-      - "5005:5005"
 
     restart: unless-stopped
 
@@ -161,6 +156,5 @@ volumes:
     name: monkeytype_mongo_data
 
 networks:
-  proxy:
+  monkeytype-ingress:
     external: true
-    name: slave_default
