@@ -1,3 +1,4 @@
+name: monkeytype
 services:
   monkeytype-frontend:
     container_name: monkeytype-frontend
